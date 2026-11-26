@@ -168,11 +168,6 @@
       "title": "podSecurityContext",
       "type": "object"
     },
-    "replicaCount": {
-      "default": 1,
-      "title": "replicaCount",
-      "type": "integer"
-    },
     "resources": {
       "additionalProperties": false,
       "properties": {
@@ -334,7 +329,6 @@
     }
   },
   "required": [
-    "replicaCount",
     "image",
     "ennote",
     "serviceAccount",

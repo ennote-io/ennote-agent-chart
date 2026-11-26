@@ -6,7 +6,8 @@ metadata:
   labels:
     {{- include "ennote-agent.labels" . | nindent 4 }}
 spec:
-  replicas: {{ .Values.replicaCount }}
+  # One replica only, required by design
+  replicas: 1
   strategy:
     type: Recreate
   selector:

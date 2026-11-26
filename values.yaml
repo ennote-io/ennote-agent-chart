@@ -6,8 +6,6 @@
 nameOverride: ""
 fullnameOverride: ""
 
-replicaCount: 1
-
 image:
   repository: registry-us1.ennote.io/ennote-k8s-agent
   pullPolicy: Always
