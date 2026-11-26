@@ -70,6 +70,11 @@
               "description": "Note: The agent is strictly locked via RBAC to sync secrets ONLY within its installation namespace.\nPrefix added to K8s secrets created by the agent to prevent naming collisions.",
               "title": "secretPrefix",
               "type": "string"
+            },
+            "resyncIntervalSeconds": {
+              "type": "integer",
+              "minimum": 60,
+              "description": "Full resync interval with the backend, in seconds (min 60)."
             }
           },
           "required": [
