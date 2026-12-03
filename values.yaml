@@ -7,7 +7,7 @@ nameOverride: ""
 fullnameOverride: ""
 
 image:
-  repository: ghcr.io/ennote-io/charts/ennote-agent
+  repository: ghcr.io/ennote-io/ennote-agent
   pullPolicy: IfNotPresent
   tag: ""
 
