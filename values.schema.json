@@ -132,6 +132,14 @@
       "title": "image",
       "type": "object"
     },
+    "k8version": {
+      "description": "Target Kubernetes version (optional, set by marketplace validators)",
+      "title": "k8version",
+      "type": [
+        "string",
+        "number"
+      ]
+    },
     "nameOverride": {
       "default": "",
       "description": "Override the resource name (default: ennote-agent)",
