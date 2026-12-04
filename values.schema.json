@@ -70,6 +70,11 @@
               "description": "Note: The agent is strictly locked via RBAC to sync secrets ONLY within its installation namespace.\nPrefix added to K8s secrets created by the agent to prevent naming collisions.",
               "title": "secretPrefix",
               "type": "string"
+            },
+            "resyncIntervalSeconds": {
+              "type": "integer",
+              "minimum": 60,
+              "description": "Full resync interval with the backend, in seconds (min 60)."
             }
           },
           "required": [
@@ -127,6 +132,14 @@
       "title": "image",
       "type": "object"
     },
+    "k8version": {
+      "description": "Target Kubernetes version (optional, set by marketplace validators)",
+      "title": "k8version",
+      "type": [
+        "string",
+        "number"
+      ]
+    },
     "nameOverride": {
       "default": "",
       "description": "Override the resource name (default: ennote-agent)",
@@ -167,11 +180,6 @@
       ],
       "title": "podSecurityContext",
       "type": "object"
-    },
-    "replicaCount": {
-      "default": 1,
-      "title": "replicaCount",
-      "type": "integer"
     },
     "resources": {
       "additionalProperties": false,
@@ -334,7 +342,6 @@
     }
   },
   "required": [
-    "replicaCount",
     "image",
     "ennote",
     "serviceAccount",

@@ -6,12 +6,10 @@
 nameOverride: ""
 fullnameOverride: ""
 
-replicaCount: 1
-
 image:
-  repository: registry-us1.ennote.io/ennote-k8s-agent
-  pullPolicy: Always
-  tag: 1.0.3
+  repository: ghcr.io/ennote-io/ennote-agent
+  pullPolicy: IfNotPresent
+  tag: ""
 
 ennote:
   api:
@@ -25,6 +23,9 @@ ennote:
     # if they are removed from the upstream Ennote Cloud.
     # Leave as 'false' if you prefer soft-deletes or manual K8s cleanup.
     cleanupOrphans: false
+    # Interval (in seconds) for the periodic full resync.
+    # Minimum 60, default: 300 (5 minutes).
+    resyncIntervalSeconds: 300
 
   auth:
     # Option A (Quickstart): Pass a short-lived (2-hour) bootstrap token directly via CLI.

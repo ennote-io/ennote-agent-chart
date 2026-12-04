@@ -76,6 +76,17 @@ Below are the primary configuration parameters. For a complete list, view the `v
 | `ennote.auth.token`              | Bootstrap token (Not recommended for GitOps)                      | `""`     |
 | `ennote.auth.existingSecretName` | Name of existing secret containing the token                      | `""`     |
 
+## Pod Runtime Metadata
+
+The agent receives its own pod identity through the Kubernetes [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/). These variables are injected automatically and require no configuration.
+
+| Environment Variable | Source (`fieldPath`) | Description                                      |
+|----------------------|----------------------|--------------------------------------------------|
+| `POD_NAME`           | `metadata.name`      | Name of the agent pod                            |
+| `POD_UID`            | `metadata.uid`       | Unique ID of the pod (changes whenever the pod is recreated) |
+| `POD_NAMESPACE`      | `metadata.namespace` | Namespace where the agent is deployed            |
+| `NODE_NAME`          | `spec.nodeName`      | Kubernetes node the pod is scheduled on          |
+
 ## Uninstalling the Chart
 
 To uninstall/delete the `ennote-agent` deployment:
